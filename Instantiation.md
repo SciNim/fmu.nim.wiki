@@ -19,10 +19,11 @@ simulated, as instanceName attribute modelName or <ModelExchange/CoSimulation
 modelIdentifier=”..”> from the XML schema fmiModelDescription might be used.]
 
 Argument fmuType defines the type of the FMU:
- = fmi2ModelExchange: FMU with initialization and events; between events simulation
+
+-  = fmi2ModelExchange: FMU with initialization and events; between events simulation
 of continuous systems is performed with external integrators from the environment
 (see section 3).
- = fmi2CoSimulation: Black box interface for co-simulation (see section 4).
+-  = fmi2CoSimulation: Black box interface for co-simulation (see section 4).
 Argument fmuGUID is used to check that the modelDescription.xml file (see section 2.3) is
 compatible with the C code of the FMU. It is a vendor specific globally unique identifier of the
 XML file (for example, it is a “fingerprint” of the relevant information stored in the XML file). It
@@ -37,6 +38,8 @@ following schemes must be understood by the FMU:
 Mandatory: “file” with absolute path (either including or omitting the authority component)
  Optional: “http”, “https”, “ftp”
  Reserved: “fmi2” for FMI for PLM.
+
+
 [Example: An FMU is unzipped in directory “C:\temp\MyFMU”, then
 fmuResourceLocation = “file:///C:/temp/MyFMU/resources” or
 “file:/C:/temp/MyFMU/resources”. Function fmi2Instantiate is then able to read all
